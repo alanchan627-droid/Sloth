@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sloth Blessings (Offline Demo)</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #e3f2fd, #f3e5f5);
+      font-family: 'Georgia', serif;
+      text-align: center;
+      padding: 20px;
+      color: #2e7d32;
+    }
+    h1 {
+      color: #5d4037;
+      font-size: 28px;
+    }
+    input, button {
+      padding: 12px;
+      margin: 12px;
+      font-size: 18px;
+      border-radius: 12px;
+      border: 2px solid #a1887f;
+      background: #fff3e0;
+    }
+    button:hover {
+      background: #ffecb3;
+    }
+    #result {
+      background: rgba(255, 251, 235, 0.9);
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 90%;
+      border-radius: 16px;
+      font-size: 18px;
+      line-height: 1.6;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    img {
+      width: 180px;
+      margin: 15px 0;
+      animation: sway 8s infinite ease-in-out;
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🦥 Sloth Blessings</h1>
+  <p>Enter child's name:</p>
+  <input type="text" id="childName" placeholder="e.g., Noah" />
+  <br />
+  <button onclick="generateBlessing()">✨ Receive a Blessing</button>
+
+  <img src="https://cdn-icons-png.flaticon.com/512/3938/3938843.png" alt="Gentle Sloth" />
+
+  <div id="result">Your blessing will appear here... slowly... 🌿</div>
+
+  <script>
+    // 🌟 預先寫好的「聖經風格」生日祝福（模擬 AI）
+    const blessings = [
+      "May the stars above shine upon you, little {name},\nand your days be filled with peace like a quiet forest.\nYou are seen, you are loved, from morning till night.",
+      
+      "Blessed be {name} on this joyful day.\nLike a tree by the water, may you grow in grace,\nand your laughter echo through the hills of wonder.",
+      
+      "The Lord sings over you, dear {name},\nwith melodies softer than moonlight.\nRejoice! For your path is lined with flowers of hope.",
+      
+      "O {name}, child of light,\nyour name is written in the book of kindness.\nMay joy find you in small things—\na breeze, a hug, a dream of sloths in trees.",
+      
+      "On this day, heaven smiles for {name}.\nMay your heart be light, your steps be sure,\nand your dreams be as gentle as a sloth's slow hug."
+    ];
+
+    function generateBlessing() {
+      const name = document.getElementById("childName").value.trim() || "dear one";
+      const randomBlessing = blessings[Math.floor(Math.random() * blessings.length)];
+      const filledBlessing = randomBlessing.replace(/{name}/g, name);
+
+      // 模擬「樹懶思考中...」的慢速效果
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerText = "🦥 ...thinking slowly...";
+      
+      setTimeout(() => {
+        resultDiv.innerText = filledBlessing;
+      }, 1500); // 1.5 秒後顯示祝福（像樹懶一樣慢）
+    }
+  </script>
+</body>
+</html>
